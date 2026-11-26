@@ -1,64 +1,95 @@
 
 # Password Generator
 
-A desktop password generator built with **Python** and **Tkinter**. It creates multiple passwords using Python's `secrets` module for security-focused random generation.
+A desktop password generator built with **Python** and **Tkinter**. It creates multiple passwords using Python's built-in `secrets` module for security-focused random generation.
 
 ## Features
 
-- Generate multiple passwords with a chosen length
-- Lowercase-only, uppercase-only, and mixed-case letter modes
-- Choose the required uppercase-letter count in mixed-case mode
-- Include or exclude numbers
-- Select individual symbols; every selected symbol appears at least once in each password
+- Generate multiple passwords in one operation
+- Choose the desired password length
+- Select the number of passwords to generate
+- Choose lowercase-only, uppercase-only, or mixed-case letters
+- Specify the exact number of uppercase letters in mixed-case mode
+- Include or exclude letters and numbers
+- Select individual symbols using checkboxes
+- Guarantee that every selected symbol appears at least once
 - Securely shuffle generated characters
+- Display each password on a separate line
+- Validate input and show error messages
 - Display passwords locally without saving or transmitting them
-- Uses only the Python standard library
 
-## Requirements and installation
+## Requirements
 
 - Python 3.7 or newer
-- Tkinter (included with many Python installations; some Linux distributions package it separately)
+- Tkinter
 
-Clone the repository and run the application:
+The application uses only Python's standard library. No external packages or `pip install` step are required.
+
+Tkinter is included with many Python installations, although some Linux distributions package it separately.
+
+## Installation and Usage
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/yourusername/password-generator-python.git
 cd password-generator-python
+```
+
+Run the application:
+
+```bash
 python password_generator.py
 ```
 
-No `pip install` step is required.
+## How to Use
 
-## How to use
+1. Enter the desired password length.
+2. Enter the number of passwords to generate.
+3. Choose lowercase-only, uppercase-only, or mixed-case mode.
+4. If using mixed case, enter the required number of uppercase letters.
+5. Choose whether to include letters and numbers.
+6. Select the individual symbols that should appear in every password.
+7. Click **Generate Passwords**.
 
-1. Enter the password length and number of passwords.
-2. Choose lowercase-only, uppercase-only, or mixed-case mode.
-3. In mixed-case mode, set the number of uppercase letters.
-4. Choose whether to include letters and numbers.
-5. Select any symbols that should appear in every password.
-6. Click **Generate Passwords**.
+The generated passwords appear in the output area, with one password per line.
 
-## Character-selection behavior
+## Character-Selection Behavior
 
-The letter-case setting controls the case of letters; it does not prevent the other enabled character types from being used.
+The letter-case setting controls the case of letters. It does not prevent enabled numbers or selected symbols from being included.
 
-- **Lowercase Only:** letter characters are lowercase. Enabled numbers can be selected for remaining positions, and every selected symbol is included at least once.
-- **Uppercase Only:** letter characters are uppercase. Enabled numbers can be selected for remaining positions, and every selected symbol is included at least once.
-- **Mixed Case:** the requested uppercase letters are added first. Remaining letter positions use lowercase letters; enabled numbers and selected symbols may also be used.
+- **Lowercase Only:** Letters are lowercase. Enabled numbers can be used, and every selected symbol appears at least once.
+- **Uppercase Only:** Letters are uppercase. Enabled numbers can be used, and every selected symbol appears at least once.
+- **Mixed Case:** The specified number of uppercase letters is guaranteed. Remaining positions can contain lowercase letters, enabled numbers, and selected symbols.
 
-**Include Letters** controls whether letters are available, and **Include Numbers** adds digits to the fill pool. Each selected symbol is guaranteed at least once. Numbers are eligible for selection but are not guaranteed to appear in every password.
+**Include Letters** controls whether letters are available. **Include Numbers** adds digits to the character pool.
 
-In mixed-case mode, the uppercase count must be between zero and the password length. If uppercase letters are requested, **Include Letters** must be enabled.
+Every selected symbol is guaranteed to appear at least once in each password. Numbers are eligible for the remaining positions but are not guaranteed to appear in every password.
 
-## Input validation
+## Input Validation
 
-The application checks that password length and password count are positive integers, that the mixed-case uppercase count is within the password length, that at least one character type is enabled, and that required uppercase letters and selected symbols fit in the requested length.
+The application checks that:
 
-## Secure random generation
+- Password length and password count are positive integers.
+- The mixed-case uppercase count is between zero and the password length.
+- At least one character type is selected.
+- Letters are enabled if uppercase letters are requested.
+- Required uppercase letters and selected symbols fit within the requested password length.
 
-The application uses Python's built-in `secrets` module rather than `random`. Generated passwords are displayed locally and are not written to a file or sent to an external service. Avoid sharing generated passwords or storing them in an unprotected location.
+Invalid settings produce an error or warning message instead of generating a password.
 
-## Example configuration
+## Secure Random Generation
+
+The application uses Python's built-in `secrets` module instead of the general-purpose `random` module.
+
+- `secrets.choice()` selects password characters.
+- `secrets.SystemRandom().shuffle()` shuffles the completed password.
+
+Generated passwords are displayed locally. They are not written to files or sent to an external service.
+
+Avoid sharing generated passwords or storing them in an unprotected location.
+
+## Example Configuration
 
 ```text
 Password Length: 16
@@ -70,13 +101,14 @@ Include Numbers: Yes
 Symbols: ! @ # $
 ```
 
-Each result contains at least three uppercase letters and at least one of each selected symbol. Remaining characters are selected from the enabled character pool.
+Each generated password contains exactly three uppercase letters and at least one occurrence of each selected symbol. Remaining positions are filled from the enabled character pool.
 
-## Project structure
+## Project Structure
 
 ```text
 password-generator-python/
 ├── password_generator.py
+├── building-password-generator-python.md
 ├── screenshots/
 │   └── main-window.png
 ├── requirements.txt
@@ -84,13 +116,23 @@ password-generator-python/
 └── README.md
 ```
 
-## Possible future improvements
+## Compatibility
 
-- Copy passwords to the clipboard
-- Add a password-strength estimate
-- Add presets and custom symbol sets
-- Exclude ambiguous characters
-- Add a button to clear the output
+The application was tested with:
+
+- Python 3.7.3
+- Python 3.14.10
+
+It uses only the Python standard library.
+
+## Possible Future Improvements
+
+- Add a copy-to-clipboard button.
+- Add a button to clear the output.
+- Add password-generation presets.
+- Allow custom symbol sets.
+- Add an option to exclude ambiguous characters.
+- Provide password-strength guidance.
 
 ## License
 
